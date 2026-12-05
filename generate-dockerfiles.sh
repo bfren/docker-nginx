@@ -7,7 +7,7 @@ docker pull bfren/alpine
 BASE_VERSION="7.1.0"
 echo "Base: ${BASE_VERSION}"
 
-ALPINE_EDITIONS="3.20 3.21 3.22 3.23 3.24"
+ALPINE_EDITIONS="3.20 3.21 3.22 3.23 3.24 3.25"
 for V in ${ALPINE_EDITIONS} ; do
 
     echo "Nginx for Alpine ${V}"

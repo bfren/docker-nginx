@@ -25,6 +25,7 @@ jobs:
         alpine3.22
         alpine3.23
         alpine3.24
+        alpine3.25
       platforms: |
         linux/amd64
         linux/arm/v7
@@ -36,7 +37,7 @@ jobs:
         nginx${NGINX_MINOR}-${FOLDER}-${VERSION}
         nginx${NGINX_REVISION}-${FOLDER}
         nginx${NGINX_REVISION}-${FOLDER}-${VERSION}
-      default-folder: "alpine3.24"
+      default-folder: "alpine3.25"
       default-tags: |
         latest
         ${VERSION_MAJOR}
