@@ -43,7 +43,7 @@ Open `http://localhost:8080`. If you don't mount anything, nginx serves a "Welco
 
 ## Features
 
-* 🪶 Alpine 3.20 to 3.24, each with its own nginx version - choose with the image tag
+* 🪶 Alpine 3.20 to 3.25, each with its own nginx version - choose with the image tag
 * 🗜️ zstd (Alpine 3.20 and above), Brotli and gzip compression, with pre-compressed `.gz` and `.br` files served as they are
 * 🔒 `server_tokens off`, and nginx workers run as a non-root `www` user
 * 🧩 Include-based configuration: add your own sites, server snippets, modules and `http` settings without replacing `nginx.conf`
@@ -58,19 +58,20 @@ Images are published to Docker Hub (`bfren/nginx`) and Quay.io (`quay.io/bfren/n
 
 | Tag                            | Example                        | Use when                                                  |
 | ------------------------------ | ------------------------------ | --------------------------------------------------------- |
-| `nginxX.Y-alpineA.B`           | `nginx1.30-alpine3.24`         | You want the latest image for an nginx and Alpine version |
-| `nginxX.Y-alpineA.B-MAJOR`     | `nginx1.30-alpine3.24-9`       | You want updates, but not breaking changes                |
-| `nginxX.Y-alpineA.B-MINOR`     | `nginx1.30-alpine3.24-9.0`     | You want fixes only - **recommended for building on**     |
-| `nginxX.Y-alpineA.B-VERSION`   | `nginx1.30-alpine3.24-9.0.5`   | You want to pin this image exactly                        |
-| `nginxX.Y.Z-alpineA.B`         | `nginx1.30.8-alpine3.24`       | You want an exact nginx release                           |
-| `nginxX.Y.Z-alpineA.B-VERSION` | `nginx1.30.8-alpine3.24-9.0.5` | You want to pin both                                      |
-| `latest`, `9`, `9.0`, `9.0.5`  |                                | As above, on the newest Alpine version                    |
+| `nginxX.Y-alpineA.B`           | `nginx1.30-alpine3.25`         | You want the latest image for an nginx and Alpine version |
+| `nginxX.Y-alpineA.B-MAJOR`     | `nginx1.30-alpine3.25-9`       | You want updates, but not breaking changes                |
+| `nginxX.Y-alpineA.B-MINOR`     | `nginx1.30-alpine3.25-9.1`     | You want fixes only - **recommended for building on**     |
+| `nginxX.Y-alpineA.B-VERSION`   | `nginx1.30-alpine3.25-9.1.0`   | You want to pin this image exactly                        |
+| `nginxX.Y.Z-alpineA.B`         | `nginx1.30.8-alpine3.25`       | You want an exact nginx release                           |
+| `nginxX.Y.Z-alpineA.B-VERSION` | `nginx1.30.8-alpine3.25-9.1.0` | You want to pin both                                      |
+| `latest`, `9`, `9.1`, `9.1.0`  |                                | As above, on the newest Alpine version                    |
 | `nginxX.Y`, `nginxX.Y.Z`       | `nginx1.30`, `nginx1.30.8`     | As above, on the newest Alpine version                    |
 
 A new `MAJOR` version means a breaking change. Before moving to one, read the [changelog](CHANGELOG.md), where each breaking change is marked **Breaking**.
 
 | Alpine | nginx | Alpine security support ends |
 | ------ | ----- | ---------------------------- |
+| 3.25   | 1.30  | 2028-11-01                   |
 | 3.24   | 1.30  | 2028-06-01                   |
 | 3.23   | 1.28  | 2027-11-01                   |
 | 3.22   | 1.28  | 2027-05-01                   |
@@ -183,7 +184,7 @@ Load it with `use bf-nginx`. The executable `nginx-reload` is in `/usr/bin/bf` a
 ## Building on this image
 
 ```dockerfile
-FROM quay.io/bfren/nginx:nginx1.30-alpine3.24-9.0
+FROM quay.io/bfren/nginx:nginx1.30-alpine3.25-9.1
 
 # required by bf-install, which saves them as the image name and version
 ARG BF_IMAGE=my-image
@@ -209,7 +210,7 @@ See [Alpine](https://github.com/bfren/docker-alpine) and [Alpine + S6](https://g
 ./test.nu --all  # every version, in parallel
 ```
 
-`/test` runs this image's tests - the configuration check, the generated `nginx.conf` (compression settings) and `nginx-reload` - alongside the base images' tests, and fails if tests don't execute. Run it on more than one Alpine version, e.g. `./test.nu 3.20` and `./test.nu 3.24`.
+`/test` runs this image's tests - the configuration check, the generated `nginx.conf` (compression settings) and `nginx-reload` - alongside the base images' tests, and fails if tests don't execute. Run it on more than one Alpine version, e.g. `./test.nu 3.20` and `./test.nu 3.25`.
 
 ## Troubleshooting
 

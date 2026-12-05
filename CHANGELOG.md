@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [9.1.0] - 2026-12-05
+
+### Added
+
+- Alpine 3.25 images, with nginx 1.30.8 (build `1.30.8-r3`). `latest`, `9`, `9.1`, `9.1.0`, `nginx1.30` and
+  `nginx1.30.8` now point to Alpine 3.25 instead of 3.24.
+
+### Changed
+
+- Base image updated to `bfren/alpine-s6` [7.1.0](https://github.com/bfren/docker-alpine-s6/blob/v7.1.0/CHANGELOG.md).
+
 ## [9.0.5] - 2026-12-03
 
 ### Changed
@@ -69,6 +80,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Images are built and published by the shared `bfren/docker` build workflow (`build.yml`), replacing the separate
   `dev.yml` and `publish.yml` workflows.
 
+[9.1.0]: https://github.com/bfren/docker-nginx/compare/v9.0.5...v9.1.0
 [9.0.5]: https://github.com/bfren/docker-nginx/compare/v9.0.4...v9.0.5
 [9.0.4]: https://github.com/bfren/docker-nginx/compare/v9.0.3...v9.0.4
 [9.0.3]: https://github.com/bfren/docker-nginx/compare/v9.0.2...v9.0.3
