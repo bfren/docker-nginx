@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [9.1.1] - 2026-12-09
+
+### Changed
+
+- The Quickstart and `docker-compose.yml` use the Alpine 3.25 image (`nginx1.30-alpine3.25-9.1`).
+
+### Fixed
+
+- Alpine 3.25 images install nginx build `1.30.8-r4`. Alpine 3.25 has dropped `1.30.8-r3`, so nginx modules could no
+  longer be installed on 9.1.0 images - each module needs the same nginx build.
+
 ## [9.1.0] - 2026-12-05
 
 ### Added
@@ -80,6 +91,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Images are built and published by the shared `bfren/docker` build workflow (`build.yml`), replacing the separate
   `dev.yml` and `publish.yml` workflows.
 
+[9.1.1]: https://github.com/bfren/docker-nginx/compare/v9.1.0...v9.1.1
 [9.1.0]: https://github.com/bfren/docker-nginx/compare/v9.0.5...v9.1.0
 [9.0.5]: https://github.com/bfren/docker-nginx/compare/v9.0.4...v9.0.5
 [9.0.4]: https://github.com/bfren/docker-nginx/compare/v9.0.3...v9.0.4
