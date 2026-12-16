@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [9.1.2] - 2026-12-16
+
+### Changed
+
+- The pinned nginx builds are updated to `1.26.3-r6` on Alpine 3.21, `1.28.3-r12` on Alpine 3.22 and 3.23, and
+  `1.30.9-r0` on Alpine 3.24 and 3.25. If you install nginx modules, they need the same nginx build.
+
+### Security
+
+- nginx is updated to [1.30.9](https://nginx.org/en/CHANGES-1.30) on Alpine 3.24 and 3.25, which fixes six
+  vulnerabilities (CVE-2026-137663, CVE-2026-141128, CVE-2026-141132, CVE-2026-141133, CVE-2026-141135 and
+  CVE-2026-141138). When this version was released, Alpine had not added these fixes to its nginx packages for Alpine
+  3.20 to 3.23 - use an Alpine 3.24 or 3.25 image to get them.
+- The new builds on Alpine 3.21, 3.22 and 3.23 fix excessive CPU use with `ssl_early_data` (CVE-2026-132779).
+- Base image updated to `bfren/alpine-s6` [7.1.1](https://github.com/bfren/docker-alpine-s6/blob/v7.1.1/CHANGELOG.md),
+  which moves Alpine 3.25 to 3.25.1 and fixes a use-after-free in BusyBox `awk` (CVE-2026-38753).
+
 ## [9.1.1] - 2026-12-09
 
 ### Changed
@@ -91,6 +108,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Images are built and published by the shared `bfren/docker` build workflow (`build.yml`), replacing the separate
   `dev.yml` and `publish.yml` workflows.
 
+[9.1.2]: https://github.com/bfren/docker-nginx/compare/v9.1.1...v9.1.2
 [9.1.1]: https://github.com/bfren/docker-nginx/compare/v9.1.0...v9.1.1
 [9.1.0]: https://github.com/bfren/docker-nginx/compare/v9.0.5...v9.1.0
 [9.0.5]: https://github.com/bfren/docker-nginx/compare/v9.0.4...v9.0.5
