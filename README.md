@@ -135,7 +135,7 @@ If the configuration test fails, nginx doesn't start and the container stops - s
 
 The default site, `sites/localhost.conf`, is a single `server` block that serves `/www/public` on port 80. Add your own `.conf` files to `sites`, or map a file over `localhost.conf` to replace it.
 
-nginx's own `/etc/nginx` files are owned by the `www` user and made read-only at start-up (see `ch.d` in [Alpine + S6](https://github.com/bfren/docker-alpine-s6#permissions-chd)), so mounted configuration files must be readable by `www`.
+Everything in `/etc/nginx`, including files you mount there, is set to `root:www` and made read-only at start-up (see `ch.d` in [Alpine + S6](https://github.com/bfren/docker-alpine-s6#permissions-chd)). The nginx master process runs as root and loads this configuration, so `www` can read it but not change it.
 
 ### Helper files
 
