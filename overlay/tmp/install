@@ -35,6 +35,10 @@ def main [] {
     mkdir $http_d
     ln -s $http_d $conf_d # older builds of Nginx use conf.d instead of http.d
 
+    # root must own these: the master process (root) loads modules through /var/lib/nginx/modules, and gives the folders in
+    # tmp to www - if www could replace either with a symlink, it could become root (so don't add them to ch.d for www)
+    bf ch --owner root:root --mode 0755 /var/lib/nginx /var/lib/nginx/tmp
+
     # link root directory
     bf write "Linking www directories."
     let www = "/www"
