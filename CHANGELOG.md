@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [9.1.3] - 2026-12-21
+
+### Changed
+
+- Base image updated to `bfren/alpine-s6` [7.1.2](https://github.com/bfren/docker-alpine-s6/blob/v7.1.2/CHANGELOG.md),
+  which moves to Nushell 0.118.0 - your own Nushell scripts may need changes.
+
+### Security
+
+- The `www` user can no longer change what the nginx master process, which runs as root, loads
+  ([#229](https://github.com/bfren/docker-nginx/issues/229)). Before, anything that could run code as `www` - e.g.
+  through a vulnerable PHP application - could use this to become root in the container.
+  - `/etc/nginx` belongs to `root:www` instead of `www:www`, including files you mount there. `www` can still read it,
+    but anything of yours that changes these files as `www` must now do it as root.
+  - `/var/lib/nginx` belongs to root, except the temporary folders nginx creates for `www`.
+
 ## [9.1.2] - 2026-12-16
 
 ### Changed
@@ -108,6 +124,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Images are built and published by the shared `bfren/docker` build workflow (`build.yml`), replacing the separate
   `dev.yml` and `publish.yml` workflows.
 
+[9.1.3]: https://github.com/bfren/docker-nginx/compare/v9.1.2...v9.1.3
 [9.1.2]: https://github.com/bfren/docker-nginx/compare/v9.1.1...v9.1.2
 [9.1.1]: https://github.com/bfren/docker-nginx/compare/v9.1.0...v9.1.1
 [9.1.0]: https://github.com/bfren/docker-nginx/compare/v9.0.5...v9.1.0
