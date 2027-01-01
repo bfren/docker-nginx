@@ -254,4 +254,4 @@ nginx comes from Alpine's packages, so each Alpine release has a different versi
 
 ## Copyright
 
-> Copyright (c) 2020-2026 [bfren](https://bfren.dev) (unless otherwise stated)
+> Copyright (c) 2020-2027 [bfren](https://bfren.dev) (unless otherwise stated)
